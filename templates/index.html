@@ -1,0 +1,716 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>EduPlatform IA — Materiais Personalizados</title>
+  <style>
+    /* ── Variáveis de tema ── */
+    :root {
+      --primary:      #4f46e5;
+      --primary-dark: #3730a3;
+      --secondary:    #10b981;
+      --bg:           #f8fafc;
+      --surface:      #ffffff;
+      --border:       #e2e8f0;
+      --text:         #1e293b;
+      --muted:        #64748b;
+      --error:        #ef4444;
+    }
+
+    /* ── Reset ── */
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: 'Segoe UI', system-ui, sans-serif; background: var(--bg); color: var(--text); }
+
+    /* ── Header ── */
+    header {
+      background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+      color: white; padding: 1.5rem 2rem;
+      display: flex; align-items: center; justify-content: space-between;
+    }
+    header h1 { font-size: 1.5rem; font-weight: 700; }
+    header p  { font-size: 0.85rem; opacity: 0.8; }
+    .header-right { font-size: 0.8rem; opacity: 0.7; }
+
+    /* ── Layout ── */
+    .container { max-width: 1200px; margin: 0 auto; padding: 2rem; }
+    .grid { display: grid; grid-template-columns: 380px 1fr; gap: 2rem; }
+
+    /* ── Navegação ── */
+    nav { display: flex; gap: 1rem; margin-bottom: 1.5rem; }
+    .nav-link {
+      padding: 0.4rem 1rem; border-radius: 8px; text-decoration: none;
+      font-size: 0.875rem; font-weight: 500; color: var(--muted);
+      border: 1px solid transparent; transition: all 0.15s;
+    }
+    .nav-link:hover,
+    .nav-link.active { background: var(--primary); color: white; }
+
+    /* ── Card ── */
+    .card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 12px; padding: 1.5rem;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.06);
+    }
+    .card h2 {
+      font-size: 1rem; font-weight: 600; color: var(--muted);
+      text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 1.25rem;
+    }
+
+    /* ── Formulário ── */
+    .form-group { margin-bottom: 1rem; }
+    .form-row {
+      display: flex; justify-content: space-between;
+      align-items: center; margin-bottom: 0.4rem;
+    }
+    label { display: block; font-size: 0.875rem; font-weight: 500; color: var(--text); }
+    .btn-link {
+      font-size: 0.75rem; color: var(--primary); background: none;
+      border: none; cursor: pointer; font-weight: 500;
+    }
+    .btn-link:hover { text-decoration: underline; }
+
+    select, input[type=text] {
+      width: 100%; padding: 0.6rem 0.8rem; border: 1px solid var(--border);
+      border-radius: 8px; font-size: 0.9rem; background: var(--bg);
+      transition: border-color 0.2s;
+    }
+    select:focus, input:focus {
+      outline: none; border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(79,70,229,0.1);
+    }
+
+    /* ── Student preview card ── */
+    .student-card {
+      border: 1px solid var(--border); border-radius: 8px; padding: 0.75rem;
+      margin-top: 0.75rem; background: var(--bg); font-size: 0.82rem; display: none;
+    }
+    .student-card.visible { display: block; }
+    .student-card .name { font-weight: 600; font-size: 0.95rem; margin-bottom: 0.4rem; color: var(--primary); }
+    .badge {
+      display: inline-block; padding: 0.2rem 0.5rem; border-radius: 99px;
+      font-size: 0.75rem; font-weight: 500; margin-right: 0.3rem; margin-top: 0.3rem;
+    }
+    .badge-level { background: #e0e7ff; color: var(--primary); }
+    .badge-style { background: #d1fae5; color: #065f46; }
+    .badge-age   { background: #fef3c7; color: #92400e; }
+
+    /* ── Versão do prompt ── */
+    .version-toggle { display: flex; gap: 0.5rem; margin-top: 0.5rem; }
+    .version-btn {
+      flex: 1; padding: 0.5rem; border: 2px solid var(--border); border-radius: 8px;
+      background: var(--surface); cursor: pointer; font-size: 0.85rem; font-weight: 500;
+      transition: all 0.15s;
+    }
+    .version-btn.active { border-color: var(--primary); background: #eef2ff; color: var(--primary); }
+
+    /* ── Tipos de conteúdo ── */
+    .content-types { display: flex; flex-direction: column; gap: 0.5rem; }
+    .type-option {
+      display: flex; align-items: center; gap: 0.6rem;
+      padding: 0.6rem 0.8rem; border: 2px solid var(--border);
+      border-radius: 8px; cursor: pointer; transition: all 0.15s;
+    }
+    .type-option:hover    { border-color: var(--primary); background: #f5f3ff; }
+    .type-option input    { display: none; }
+    .type-option.selected { border-color: var(--primary); background: #eef2ff; }
+    .type-all   { border-style: dashed; }
+    .type-icon  { font-size: 1.1rem; }
+    .type-label { font-size: 0.875rem; font-weight: 500; }
+
+    /* ── Botões ── */
+    .btn {
+      width: 100%; padding: 0.8rem; border: none; border-radius: 8px;
+      font-size: 0.9rem; font-weight: 600; cursor: pointer; transition: all 0.15s;
+      display: flex; align-items: center; justify-content: center; gap: 0.5rem;
+    }
+    .btn-primary       { background: var(--primary); color: white; }
+    .btn-primary:hover { background: var(--primary-dark); }
+    .btn-secondary       { background: var(--secondary); color: white; margin-top: 0.5rem; }
+    .btn-secondary:hover { background: #059669; }
+    .btn:disabled { opacity: 0.5; cursor: not-allowed; }
+
+    .cache-info { font-size: 0.78rem; color: var(--muted); text-align: center; margin-top: 0.5rem; }
+    .cache-info a { color: var(--primary); cursor: pointer; text-decoration: underline; }
+
+    /* ── Status bar ── */
+    .status-bar {
+      display: none; padding: 0.75rem 1rem; border-radius: 8px;
+      font-size: 0.875rem; margin-bottom: 1rem; align-items: center; gap: 0.5rem;
+    }
+    .status-bar.visible { display: flex; }
+    .status-loading { background: #eff6ff; color: #1d4ed8; border: 1px solid #bfdbfe; }
+    .status-error   { background: #fef2f2; color: var(--error); border: 1px solid #fecaca; }
+    .status-success { background: #f0fdf4; color: #166534; border: 1px solid #bbf7d0; }
+
+    .spinner {
+      width: 16px; height: 16px; border: 2px solid currentColor;
+      border-top-color: transparent; border-radius: 50%;
+      animation: spin 0.8s linear infinite;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    /* ── Resultado ── */
+    .output-header { display: flex; align-items: center; margin-bottom: 1rem; }
+    .output-header h2 { font-size: 1rem; font-weight: 600; color: var(--muted); text-transform: uppercase; letter-spacing: 0.05em; }
+
+    .result-tabs { display: flex; gap: 0.5rem; margin-bottom: 1rem; flex-wrap: wrap; }
+    .tab-btn {
+      padding: 0.4rem 1rem; border: 1px solid var(--border); border-radius: 99px;
+      background: var(--bg); font-size: 0.82rem; cursor: pointer; transition: all 0.15s;
+    }
+    .tab-btn.active { background: var(--primary); color: white; border-color: var(--primary); }
+
+    .result-panel        { display: none; }
+    .result-panel.active { display: block; }
+
+    .result-box {
+      background: var(--bg); border: 1px solid var(--border); border-radius: 8px;
+      padding: 1.25rem; white-space: pre-wrap; font-size: 0.875rem;
+      line-height: 1.7; max-height: 520px; overflow-y: auto;
+    }
+    .result-meta {
+      display: flex; gap: 1.5rem; font-size: 0.78rem; color: var(--muted);
+      margin-top: 0.5rem; padding: 0.5rem 0; border-top: 1px solid var(--border);
+    }
+    .result-meta span { display: flex; align-items: center; gap: 0.3rem; }
+
+    .prompt-toggle { font-size: 0.8rem; color: var(--primary); cursor: pointer; margin-top: 0.5rem; }
+    .prompt-box {
+      background: #1e293b; color: #e2e8f0; border-radius: 8px;
+      padding: 1rem; font-family: 'Courier New', monospace; font-size: 0.78rem;
+      line-height: 1.6; max-height: 400px; overflow-y: auto;
+      white-space: pre-wrap; margin-top: 0.75rem;
+    }
+
+    .empty-state {
+      display: flex; flex-direction: column; align-items: center;
+      justify-content: center; padding: 4rem 2rem; color: var(--muted); text-align: center;
+    }
+    .empty-state .icon { font-size: 3rem; margin-bottom: 1rem; opacity: 0.4; }
+
+    .compare-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+    .compare-label { font-size: 0.8rem; font-weight: 700; color: var(--primary); margin-bottom: 0.5rem; }
+
+    /* ── Modal ── */
+    .modal-overlay {
+      display: none; position: fixed; inset: 0;
+      background: rgba(0,0,0,0.5); z-index: 100;
+      align-items: center; justify-content: center;
+    }
+    .modal-overlay.visible { display: flex; }
+    .modal {
+      background: var(--surface); border-radius: 12px; padding: 2rem;
+      width: 100%; max-width: 460px; box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+    }
+    .modal h3 { font-size: 1rem; font-weight: 600; margin-bottom: 1.25rem; }
+    .modal-footer { display: flex; gap: 0.5rem; margin-top: 1.25rem; }
+    .modal-error { display: none; color: var(--error); font-size: 0.82rem; margin-top: 0.5rem; }
+    .btn-outline {
+      flex: 1; padding: 0.7rem; border: 1px solid var(--border);
+      border-radius: 8px; background: var(--surface); font-size: 0.875rem; cursor: pointer;
+    }
+    .btn-outline:hover { background: var(--bg); }
+    .btn-success {
+      flex: 2; background: var(--secondary); color: white; border: none;
+      border-radius: 8px; padding: 0.7rem; font-size: 0.875rem; font-weight: 600; cursor: pointer;
+    }
+    .btn-success:hover { background: #059669; }
+  </style>
+</head>
+<body>
+
+<!-- ══════════════════════════════════════
+     HEADER
+══════════════════════════════════════ -->
+<header>
+  <div>
+    <h1>🎓 EduPlatform IA</h1>
+    <p>Materiais educativos personalizados com Engenharia de Prompt</p>
+  </div>
+  <div class="header-right">
+    Cache: {{ cache_stats.entries }} entradas ({{ cache_stats.size_kb }} KB)
+  </div>
+</header>
+
+<!-- ══════════════════════════════════════
+     CONTEÚDO PRINCIPAL
+══════════════════════════════════════ -->
+<div class="container">
+
+  <!-- Navegação -->
+  <nav>
+    <a href="/"        class="nav-link active">Gerar Material</a>
+    <a href="/history" class="nav-link">Histórico</a>
+  </nav>
+
+  <div class="grid">
+
+    <!-- ── Painel Esquerdo: Configuração ── -->
+    <div>
+      <div class="card">
+        <h2>⚙️ Configuração</h2>
+
+        <!-- Seleção de aluno -->
+        <div class="form-group">
+          <div class="form-row">
+            <label>Aluno</label>
+            <button class="btn-link" onclick="openModal()">+ Novo aluno</button>
+          </div>
+          <select id="studentSelect">
+            <option value="">Selecionar aluno...</option>
+            {% for s in students %}
+            <option value="{{ s.id }}"
+              data-age="{{ s.age }}"
+              data-level="{{ s.knowledge_level }}"
+              data-style="{{ s.learning_style }}"
+              data-interests="{{ s.interests|join(', ') }}">
+              {{ s.name }}
+            </option>
+            {% endfor %}
+          </select>
+
+          <!-- Preview do perfil selecionado -->
+          <div class="student-card" id="studentCard">
+            <div class="name" id="scName"></div>
+            <div>
+              <span class="badge badge-age"   id="scAge"></span>
+              <span class="badge badge-level" id="scLevel"></span>
+              <span class="badge badge-style" id="scStyle"></span>
+            </div>
+            <div style="margin-top:0.4rem; font-size:0.78rem; color:var(--muted)">
+              🎯 <span id="scInterests"></span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tópico -->
+        <div class="form-group">
+          <label>Tópico a ensinar</label>
+          <input type="text" id="topicInput"
+            placeholder="Ex: fotossíntese, álgebra linear, Segunda Guerra Mundial..." />
+        </div>
+
+        <!-- Versão do prompt -->
+        <div class="form-group">
+          <label>Versão do Prompt</label>
+          <div class="version-toggle">
+            <button class="version-btn active" onclick="setVersion('v1', this)">v1 — Base</button>
+            <button class="version-btn"        onclick="setVersion('v2', this)">v2 — Avançada</button>
+          </div>
+        </div>
+
+        <!-- Tipo de conteúdo -->
+        <div class="form-group">
+          <label>Tipo de Conteúdo</label>
+          <div class="content-types">
+            <label class="type-option type-all selected" id="opt-all" onclick="selectType('all', this)">
+              <input type="radio" name="ctype" value="all" checked />
+              <span class="type-icon">📚</span>
+              <span class="type-label">Gerar todos (4 tipos)</span>
+            </label>
+            <label class="type-option" id="opt-conceptual" onclick="selectType('conceptual', this)">
+              <input type="radio" name="ctype" value="conceptual" />
+              <span class="type-icon">🧠</span>
+              <span class="type-label">Explicação Conceitual</span>
+            </label>
+            <label class="type-option" id="opt-practical" onclick="selectType('practical', this)">
+              <input type="radio" name="ctype" value="practical" />
+              <span class="type-icon">🔬</span>
+              <span class="type-label">Exemplos Práticos</span>
+            </label>
+            <label class="type-option" id="opt-reflection" onclick="selectType('reflection', this)">
+              <input type="radio" name="ctype" value="reflection" />
+              <span class="type-icon">💭</span>
+              <span class="type-label">Perguntas de Reflexão</span>
+            </label>
+            <label class="type-option" id="opt-visual_summary" onclick="selectType('visual_summary', this)">
+              <input type="radio" name="ctype" value="visual_summary" />
+              <span class="type-icon">🗺️</span>
+              <span class="type-label">Resumo Visual</span>
+            </label>
+          </div>
+        </div>
+
+        <!-- Ações -->
+        <button class="btn btn-primary"   id="generateBtn" onclick="generate()">✨ Gerar Material</button>
+        <button class="btn btn-secondary" id="compareBtn"  onclick="compare()" style="display:none">🔄 Comparar v1 vs v2</button>
+
+        <div class="cache-info">
+          💾 Cache ativo — <a onclick="clearCache()">limpar cache</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── Painel Direito: Resultado ── -->
+    <div class="card">
+      <div class="output-header">
+        <h2>📄 Resultado</h2>
+      </div>
+
+      <div class="status-bar" id="statusBar">
+        <div class="spinner" id="spinner" style="display:none"></div>
+        <span id="statusMsg"></span>
+      </div>
+
+      <div id="outputArea">
+        <div class="empty-state">
+          <div class="icon">🎓</div>
+          <p>Configure o aluno e o tópico,<br>depois clique em <strong>Gerar Material</strong>.</p>
+        </div>
+      </div>
+    </div>
+
+  </div><!-- /grid -->
+</div><!-- /container -->
+
+
+<!-- ══════════════════════════════════════
+     MODAL — Novo Aluno
+══════════════════════════════════════ -->
+<div class="modal-overlay" id="modalOverlay">
+  <div class="modal">
+    <h3>➕ Novo Aluno</h3>
+
+    <div class="form-group">
+      <label>Nome completo</label>
+      <input type="text" id="newName" placeholder="Ex: Maria Silva" />
+    </div>
+
+    <div class="form-group">
+      <label>Idade</label>
+      <input type="text" id="newAge" placeholder="Ex: 15" />
+    </div>
+
+    <div class="form-group">
+      <label>Nível de conhecimento</label>
+      <select id="newLevel">
+        <option value="iniciante">Iniciante</option>
+        <option value="intermediário">Intermediário</option>
+        <option value="avançado">Avançado</option>
+      </select>
+    </div>
+
+    <div class="form-group">
+      <label>Estilo de aprendizado</label>
+      <select id="newStyle">
+        <option value="visual">Visual</option>
+        <option value="auditivo">Auditivo</option>
+        <option value="leitura-escrita">Leitura-Escrita</option>
+        <option value="cinestésico">Cinestésico</option>
+      </select>
+    </div>
+
+    <div class="form-group">
+      <label>
+        Interesses
+        <span style="color:var(--muted); font-weight:400">(separados por vírgula)</span>
+      </label>
+      <input type="text" id="newInterests" placeholder="Ex: música, matemática, jogos" />
+    </div>
+
+    <div class="modal-error" id="modalError"></div>
+
+    <div class="modal-footer">
+      <button class="btn-outline" onclick="closeModal()">Cancelar</button>
+      <button class="btn-success" onclick="saveStudent()">Salvar aluno</button>
+    </div>
+  </div>
+</div>
+
+
+<!-- ══════════════════════════════════════
+     JAVASCRIPT
+══════════════════════════════════════ -->
+<script>
+
+  // ── Estado global ──────────────────────────────
+  let selectedVersion = 'v1';
+  let selectedType    = 'all';
+
+  // ── Preview do aluno selecionado ───────────────
+  document.getElementById('studentSelect').addEventListener('change', function () {
+    const opt  = this.options[this.selectedIndex];
+    const card = document.getElementById('studentCard');
+    if (!this.value) { card.classList.remove('visible'); return; }
+
+    card.classList.add('visible');
+    document.getElementById('scName').textContent      = opt.text;
+    document.getElementById('scAge').textContent       = opt.dataset.age + ' anos';
+    document.getElementById('scLevel').textContent     = opt.dataset.level;
+    document.getElementById('scStyle').textContent     = opt.dataset.style;
+    document.getElementById('scInterests').textContent = opt.dataset.interests;
+  });
+
+  // ── Versão do prompt ───────────────────────────
+  function setVersion(v, btn) {
+    selectedVersion = v;
+    document.querySelectorAll('.version-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+  }
+
+  // ── Tipo de conteúdo ───────────────────────────
+  function selectType(t, label) {
+    selectedType = t;
+    document.querySelectorAll('.type-option').forEach(l => l.classList.remove('selected'));
+    label.classList.add('selected');
+    document.getElementById('compareBtn').style.display = (t !== 'all') ? 'flex' : 'none';
+  }
+
+  // ── Status bar ─────────────────────────────────
+  function setStatus(type, msg) {
+    const bar = document.getElementById('statusBar');
+    bar.className = `status-bar visible status-${type}`;
+    document.getElementById('spinner').style.display = type === 'loading' ? 'block' : 'none';
+    document.getElementById('statusMsg').textContent  = msg;
+  }
+
+  // ── Gerar material ─────────────────────────────
+  async function generate() {
+    const studentId = document.getElementById('studentSelect').value;
+    const topic     = document.getElementById('topicInput').value.trim();
+
+    if (!studentId || !topic) {
+      setStatus('error', 'Selecione um aluno e informe o tópico.');
+      return;
+    }
+
+    const btn = document.getElementById('generateBtn');
+    btn.disabled = true;
+    setStatus('loading', 'Gerando conteúdo com IA... Isso pode levar alguns segundos.');
+
+    try {
+      const res  = await fetch('/api/generate', {
+        method:  'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body:    JSON.stringify({
+          student_id:   studentId,
+          topic,
+          version:      selectedVersion,
+          content_type: selectedType === 'all' ? null : selectedType,
+          use_cache:    true,
+        }),
+      });
+      const json = await res.json();
+      if (!res.ok || !json.success) throw new Error(json.error || 'Erro desconhecido');
+
+      renderResult(json.data);
+      setStatus('success', '✅ Conteúdo gerado!' + (json.data.cached ? ' (cache)' : ''));
+    } catch (err) {
+      setStatus('error', '❌ ' + err.message);
+    } finally {
+      btn.disabled = false;
+    }
+  }
+
+  // ── Comparar v1 vs v2 ──────────────────────────
+  async function compare() {
+    const studentId = document.getElementById('studentSelect').value;
+    const topic     = document.getElementById('topicInput').value.trim();
+
+    if (!studentId || !topic) {
+      setStatus('error', 'Selecione um aluno e informe o tópico.');
+      return;
+    }
+
+    const btn = document.getElementById('compareBtn');
+    btn.disabled = true;
+    setStatus('loading', 'Gerando comparação v1 vs v2...');
+
+    try {
+      const res  = await fetch('/api/compare', {
+        method:  'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body:    JSON.stringify({ student_id: studentId, topic, content_type: selectedType }),
+      });
+      const json = await res.json();
+      if (!res.ok || !json.success) throw new Error(json.error);
+
+      renderComparison(json.data);
+      setStatus('success', '✅ Comparação concluída!');
+    } catch (err) {
+      setStatus('error', '❌ ' + err.message);
+    } finally {
+      btn.disabled = false;
+    }
+  }
+
+  // ── Renderizar resultado (1 ou 4 tipos) ────────
+  function renderResult(data) {
+    const contents = data.contents || [data];
+
+    const tabs = contents.map((c, i) => `
+      <button class="tab-btn ${i === 0 ? 'active' : ''}" onclick="switchTab(${i}, this)">
+        ${iconFor(c.content_type)} ${c.content_type_label}
+      </button>
+    `).join('');
+
+    const panels = contents.map((c, i) => `
+      <div class="result-panel ${i === 0 ? 'active' : ''}" id="panel-${i}">
+        <div class="result-box">${escapeHtml(c.generated_content)}</div>
+        <div class="result-meta">
+          <span>🤖 ${c.model}</span>
+          <span>🔢 ${c.tokens_used?.total || '—'} tokens</span>
+          <span>⏱️ ${c.elapsed_seconds || '—'}s</span>
+          <span>${c.cached ? '💾 cache' : '🌐 API'}</span>
+          <span>📝 prompt ${c.prompt_version}</span>
+        </div>
+        <div class="prompt-toggle" onclick="togglePrompt('p${i}')">🔍 Ver prompt utilizado</div>
+        <div id="p${i}" style="display:none">
+          <div class="prompt-box">${escapeHtml(c.prompt_used)}</div>
+        </div>
+      </div>
+    `).join('');
+
+    document.getElementById('outputArea').innerHTML = `
+      <div class="result-tabs">${tabs}</div>
+      ${panels}
+    `;
+  }
+
+  // ── Renderizar comparação ──────────────────────
+  function renderComparison(data) {
+    const m = data.comparison_metrics;
+    document.getElementById('outputArea').innerHTML = `
+      <h3 style="margin-bottom:1rem; font-size:0.9rem; color:var(--muted)">
+        Comparação: ${data.content_type_label} — "${data.topic}"
+      </h3>
+      <div style="background:var(--bg); border-radius:8px; padding:0.75rem; margin-bottom:1rem;
+                  font-size:0.8rem; display:grid; grid-template-columns:1fr 1fr; gap:1rem;">
+        <div><strong>v1 Base</strong><br>
+          Tokens: ${m.v1_tokens} | Prompt: ${m.v1_prompt_length} chars | Resposta: ${m.v1_response_length} chars
+        </div>
+        <div><strong>v2 Avançada</strong><br>
+          Tokens: ${m.v2_tokens} | Prompt: ${m.v2_prompt_length} chars | Resposta: ${m.v2_response_length} chars
+        </div>
+      </div>
+      <div class="compare-grid">
+        <div>
+          <div class="compare-label">📋 VERSÃO v1 — Base</div>
+          <div class="result-box">${escapeHtml(data.v1.generated_content)}</div>
+        </div>
+        <div>
+          <div class="compare-label">🚀 VERSÃO v2 — Avançada</div>
+          <div class="result-box">${escapeHtml(data.v2.generated_content)}</div>
+        </div>
+      </div>
+    `;
+  }
+
+  // ── Trocar aba de resultado ────────────────────
+  function switchTab(idx, btn) {
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    document.querySelectorAll('.result-panel').forEach(p => p.classList.remove('active'));
+    btn.classList.add('active');
+    document.getElementById(`panel-${idx}`).classList.add('active');
+  }
+
+  // ── Mostrar/ocultar prompt usado ───────────────
+  function togglePrompt(id) {
+    const el = document.getElementById(id);
+    el.style.display = el.style.display === 'none' ? 'block' : 'none';
+  }
+
+  // ── Limpar cache ───────────────────────────────
+  async function clearCache() {
+    if (!confirm('Limpar todo o cache?')) return;
+    const res  = await fetch('/api/cache', { method: 'DELETE' });
+    const data = await res.json();
+    alert(data.message);
+    location.reload();
+  }
+
+  // ── Modal: abrir ──────────────────────────────
+  function openModal() {
+    document.getElementById('modalOverlay').classList.add('visible');
+  }
+
+  // ── Modal: fechar e limpar ─────────────────────
+  function closeModal() {
+    document.getElementById('modalOverlay').classList.remove('visible');
+    ['newName', 'newAge', 'newInterests'].forEach(id => {
+      document.getElementById(id).value = '';
+    });
+    const err = document.getElementById('modalError');
+    err.style.display = 'none';
+    err.textContent   = '';
+  }
+
+  // ── Modal: salvar novo aluno ───────────────────
+  async function saveStudent() {
+    const name      = document.getElementById('newName').value.trim();
+    const age       = document.getElementById('newAge').value.trim();
+    const level     = document.getElementById('newLevel').value;
+    const style     = document.getElementById('newStyle').value;
+    const interests = document.getElementById('newInterests').value;
+    const errorEl   = document.getElementById('modalError');
+
+    // Validação no frontend antes de chamar a API
+    if (!name || !age) {
+      errorEl.textContent   = 'Nome e idade são obrigatórios.';
+      errorEl.style.display = 'block';
+      return;
+    }
+    if (isNaN(age) || Number(age) < 5 || Number(age) > 100) {
+      errorEl.textContent   = 'Idade deve ser um número entre 5 e 100.';
+      errorEl.style.display = 'block';
+      return;
+    }
+
+    try {
+      const res  = await fetch('/api/students', {
+        method:  'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body:    JSON.stringify({
+          name,
+          age:             parseInt(age),
+          knowledge_level: level,
+          learning_style:  style,
+          interests,
+        }),
+      });
+      const json = await res.json();
+      if (!res.ok) throw new Error(json.error);
+
+      // Injeta novo aluno no <select> sem recarregar a página
+      const select = document.getElementById('studentSelect');
+      const s      = json.student;
+      const option = new Option(s.name, s.id);
+      option.dataset.age       = s.age;
+      option.dataset.level     = s.knowledge_level;
+      option.dataset.style     = s.learning_style;
+      option.dataset.interests = s.interests.join(', ');
+      select.add(option);
+      select.value = s.id;
+      select.dispatchEvent(new Event('change'));
+
+      closeModal();
+      setStatus('success', `✅ Aluno "${s.name}" adicionado com sucesso!`);
+
+    } catch (err) {
+      errorEl.textContent   = '❌ ' + err.message;
+      errorEl.style.display = 'block';
+    }
+  }
+
+  // Fecha modal ao clicar fora dele
+  document.getElementById('modalOverlay').addEventListener('click', function (e) {
+    if (e.target === this) closeModal();
+  });
+
+  // ── Helpers ────────────────────────────────────
+  function iconFor(type) {
+    const icons = { conceptual: '🧠', practical: '🔬', reflection: '💭', visual_summary: '🗺️' };
+    return icons[type] || '📄';
+  }
+
+  function escapeHtml(text) {
+    return (text || '')
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;');
+  }
+
+</script>
+</body>
+</html>
