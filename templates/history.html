@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Histórico — EduPlatform IA</title>
+  <style>
+    :root { --primary: #4f46e5; --bg: #f8fafc; --surface: #fff; --border: #e2e8f0; --text: #1e293b; --muted: #64748b; }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: 'Segoe UI', system-ui, sans-serif; background: var(--bg); color: var(--text); }
+    header { background: linear-gradient(135deg, #4f46e5, #3730a3); color: white; padding: 1.5rem 2rem; }
+    header h1 { font-size: 1.5rem; font-weight: 700; }
+    .container { max-width: 900px; margin: 0 auto; padding: 2rem; }
+    nav { display: flex; gap: 1rem; margin-bottom: 1.5rem; }
+    .nav-link { padding: 0.4rem 1rem; border-radius: 8px; text-decoration: none; font-size: 0.875rem; font-weight: 500; color: var(--muted); border: 1px solid transparent; }
+    .nav-link:hover, .nav-link.active { background: var(--primary); color: white; }
+    .card { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 1.5rem; box-shadow: 0 1px 3px rgba(0,0,0,0.06); }
+    table { width: 100%; border-collapse: collapse; font-size: 0.875rem; }
+    th { text-align: left; padding: 0.6rem 0.8rem; font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.05em; color: var(--muted); border-bottom: 2px solid var(--border); }
+    td { padding: 0.7rem 0.8rem; border-bottom: 1px solid var(--border); }
+    tr:last-child td { border-bottom: none; }
+    .badge { display: inline-block; padding: 0.15rem 0.5rem; border-radius: 99px; font-size: 0.72rem; font-weight: 600; }
+    .badge-v1 { background: #e0e7ff; color: #4f46e5; }
+    .badge-v2 { background: #fce7f3; color: #be185d; }
+    .empty { text-align: center; padding: 3rem; color: var(--muted); }
+    select { padding: 0.5rem 0.75rem; border: 1px solid var(--border); border-radius: 8px; font-size: 0.875rem; }
+  </style>
+</head>
+<body>
+<header>
+  <h1>🎓 EduPlatform IA</h1>
+</header>
+<div class="container">
+  <nav>
+    <a href="/" class="nav-link">Gerar Material</a>
+    <a href="/history" class="nav-link active">Histórico</a>
+  </nav>
+  <div class="card">
+    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:1.25rem;">
+      <h2 style="font-size:1rem; font-weight:600;">📋 Histórico de Materiais Gerados</h2>
+      <form method="get">
+        <select name="student_id" onchange="this.form.submit()">
+          <option value="">Todos os alunos</option>
+          {% for s in students %}
+          <option value="{{ s.id }}" {% if selected_student == s.id %}selected{% endif %}>{{ s.name }}</option>
+          {% endfor %}
+        </select>
+      </form>
+    </div>
+
+    {% if records %}
+    <table>
+      <thead>
+        <tr>
+          <th>Aluno</th>
+          <th>Tópico</th>
+          <th>Versão</th>
+          <th>Tokens</th>
+          <th>Gerado em</th>
+          <th>Arquivo</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for r in records %}
+        <tr>
+          <td>{{ r.student }}</td>
+          <td>{{ r.topic }}</td>
+          <td><span class="badge badge-{{ r.version }}">{{ r.version }}</span></td>
+          <td>{{ r.total_tokens }}</td>
+          <td style="font-size:0.78rem; color:var(--muted)">{{ r.generated_at }}</td>
+          <td style="font-size:0.75rem; color:var(--muted)">{{ r.file }}</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+    {% else %}
+    <div class="empty">Nenhum material gerado ainda. <a href="/">Gerar agora →</a></div>
+    {% endif %}
+  </div>
+</div>
+</body>
+</html>

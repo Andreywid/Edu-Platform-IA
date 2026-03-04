@@ -1,0 +1,42 @@
+[
+  {
+    "id": "student_001",
+    "name": "Ana Lima",
+    "age": 10,
+    "knowledge_level": "iniciante",
+    "learning_style": "visual",
+    "interests": ["desenho", "animais marinhos", "historias em quadrinhos"]
+  },
+  {
+    "id": "student_002",
+    "name": "Carlos Souza",
+    "age": 16,
+    "knowledge_level": "intermediário",
+    "learning_style": "leitura-escrita",
+    "interests": ["desenvolvimento de jogos", "matematica", "astronomia"]
+  },
+  {
+    "id": "student_003",
+    "name": "Beatriz Oliveira",
+    "age": 23,
+    "knowledge_level": "avançado",
+    "learning_style": "cinestésico",
+    "interests": ["ciencia de dados", "robotica", "empreendedorismo"]
+  },
+  {
+    "id": "student_004",
+    "name": "Pedro Alves",
+    "age": 13,
+    "knowledge_level": "iniciante",
+    "learning_style": "auditivo",
+    "interests": ["musica eletronica", "podcasts de historia", "futebol"]
+  },
+  {
+    "id": "student_005",
+    "name": "Julia Ferreira",
+    "age": 34,
+    "knowledge_level": "intermediário",
+    "learning_style": "visual",
+    "interests": ["design de interfaces", "fotografia urbana", "neurociencia"]
+  }
+]

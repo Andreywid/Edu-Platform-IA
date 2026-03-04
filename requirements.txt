@@ -1,0 +1,12 @@
+# ── API de IA 
+groq>=0.9.0
+
+# ── Servidor web
+flask>=3.0.0
+
+# ── Utilitários 
+python-dotenv>=1.0.0
+
+# ── Testes
+pytest>=8.0.0
+pytest-cov>=5.0.0

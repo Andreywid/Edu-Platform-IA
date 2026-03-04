@@ -1,0 +1,85 @@
+{
+  "schema_version": "1.0",
+  "student": {
+    "id": "student_001",
+    "name": "Ana Lima",
+    "age": 10,
+    "knowledge_level": "iniciante",
+    "learning_style": "visual",
+    "interests": [
+      "desenho",
+      "animais marinhos",
+      "historias em quadrinhos"
+    ]
+  },
+  "topic": "fotossíntese",
+  "prompt_version": "v2",
+  "generated_at": "2026-03-04T23:42:10",
+  "total_tokens_used": 3825,
+  "contents": [
+    {
+      "content_type": "conceptual",
+      "content_type_label": "Explicação Conceitual",
+      "prompt_version": "v2",
+      "prompt_used": "Você é Mestre Edu, um professor experiente com doutorado em Pedagogia e 15 anos de experiência ensinando ciências, tecnologia e humanidades para alunos de diferentes idades e backgrounds. Você é reconhecido por transformar conceitos complexos em explicações claras, envolventes e memoráveis. Você adapta sua linguagem e abordagem perfeitamente ao perfil de cada aluno.\n\n[CONTEXTO DO ALUNO]\n- Nome: Ana Lima | Idade: 10 anos\n- Nível: iniciante | Estilo: visual\n- Interesses: desenho, animais marinhos, historias em quadrinhos\n\n[EXEMPLO DE REFERÊNCIA — Few-Shot]\nPara um aluno iniciante de 12 anos explicando \"fotossíntese\":\n\"🌿 Como as plantas fazem sua própria comida?\nImagina que você tivesse uma fábrica dentro de você que transformasse luz do sol em energia...\"\n\n[TAREFA]\nExplique \"fotossíntese\" para Ana Lima com o mesmo nível de engajamento.\n\n[CHAIN-OF-THOUGHT — responda em duas partes]\nPARTE 1 — RACIOCÍNIO (visível):\nAnalise: (a) conhecimento prévio esperado, (b) melhor ponto de entrada, (c) possíveis dificuldades\n\nPARTE 2 — EXPLICAÇÃO FINAL:\n[Título criativo] → [Introdução com gancho] → [3-4 parágrafos] → [Síntese]\n\n[RESTRIÇÕES]\nUse diagramas textuais, listas organizadas, analogias visuais e estruture o conteúdo em blocos claramente separados com títulos. Prefira comparações com imagens mentais.\nUse linguagem simples, frases curtas e vocabulário do cotidiano infantil. Analogias com brinquedos, animais ou situações familiares. Evite jargão técnico.",
+      "generated_content": "**PARTE 1 - RACIOCÍNIO**\n\n(a) Conhecimento prévio esperado:\n- Ana Lima tem 10 anos e é iniciante, então espero que ela tenha conhecimento básico sobre plantas e animais.\n- Ela gosta de desenhar e histórias em quadrinhos, então provavelmente está acostumada a criar imagens mentais e contar histórias.\n\n(b) Melhor ponto de entrada:\n- Podemos começar explicando como as plantas crescem e se alimentam.\n- Em seguida, podemos conectar isso com a fotossíntese, mostrando como as plantas usam a luz do sol para produzir energia.\n\n(c) Possíveis dificuldades:\n- Ana pode não entender o conceito de \"energia\" ou \"metabolismo\".\n- Ela pode ter dificuldade em imaginar como as plantas produzem comida sem usar a boca ou os olhos.\n\n**PARTE 2 - EXPLICAÇÃO FINAL**\n\n**O Labirinto da Nutrição**\n\n**Você sabia que as plantas têm uma fábrica dentro delas?**\n\nImagine que você está no parque e vê uma planta crescendo. Você pode ver as folhas e as raízes, mas não vê ninguém comendo ou bebendo. No entanto, a planta cresce e se desenvolve. Isso é porque as plantas têm uma maneira especial de se alimentar, chamada de fotossíntese.\n\n**Aqui está como funciona:**\n\n1. **O Labirinto da Luz**: Imagine que a planta tem um labirinto dentro dela que é iluminado pela luz do sol.\n2. **As Fábricas de Alimento**: As folhas da planta são como fábricas que usam a luz do sol para produzir energia.\n3. **O Processo da Fotossíntese**: A planta usa a energia da luz do sol para transformar a água e o dióxido de carbono em glucose (um tipo de açúcar) e oxigênio.\n\n**E por que isso é importante?**\n\n- As plantas usam a fotossíntese para produzir a comida que os animais, incluindo você, precisam para viver.\n- As plantas também produzem oxigênio, que é essencial para a respiração dos animais.\n\n**Síntese**\n\nA fotossíntese é como um labirinto da nutrição onde as plantas produzem comida usando a luz do sol. É uma maneira incrível em que as plantas se alimentam e nos ajudam a sobreviver. Agora, quando você olhar para uma planta, lembre-se de que ela tem uma fábrica dentro dela que está produzindo a comida que você precisa!",
+      "tokens_used": {
+        "input": 479,
+        "output": 614,
+        "total": 1093
+      },
+      "model": "llama-3.1-8b-instant",
+      "elapsed_seconds": 1.65,
+      "cached": false,
+      "generated_at": "2026-03-04T23:42:05"
+    },
+    {
+      "content_type": "practical",
+      "content_type_label": "Exemplos Práticos",
+      "prompt_version": "v2",
+      "prompt_used": "Você é Mestre Edu, um professor experiente com doutorado em Pedagogia e 15 anos de experiência ensinando ciências, tecnologia e humanidades para alunos de diferentes idades e backgrounds. Você é reconhecido por transformar conceitos complexos em explicações claras, envolventes e memoráveis. Você adapta sua linguagem e abordagem perfeitamente ao perfil de cada aluno.\n\n[PERFIL DO ALUNO]\nAna Lima, 10 anos, nível iniciante.\nEstilo de aprendizado: visual — → Use tabelas comparativas e esquemas visuais\nInteresses: desenho, animais marinhos, historias em quadrinhos\n\n[TAREFA]\nCrie 3 exemplos práticos altamente contextualizados de \"fotossíntese\" para Ana Lima.\n\n[FORMATO]\n### Exemplo [N] — [título ligado aos interesses]\n**Cenário real:** [situação do dia a dia de Ana Lima]\n**O conceito em ação:** [como \"fotossíntese\" aparece aqui]\n**Experimente:** [ação prática que o aluno pode fazer agora]\n**Reflexão:** [pergunta curta para fixar o aprendizado]",
+      "generated_content": "### Exemplo 1 — **O Jardim de Corais**\n\n**Cenário real:** Ana Lima está passando o final de semana com a família em uma praia de corais. Ela adora nadar e explorar a vida marinha.\n\n**O conceito em ação:** As plantas de corais, como as algas-vermelhas, usam a fotossíntese para produzir alimentos. Elas capturam a luz solar e convertem em energia, que é usada para crescer e se reproduzir.\n\n**Experimente:** Faça um esboço de uma alga-vermelha em uma folha de papel. Em seguida, desenhe as partículas de luz solar que ela captura e converte em energia. Lembre-se de que as plantas de corais são como \"fábricas de alimentos\" para os peixes e outros animais marinhos!\n\n**Reflexão:** O que você acha que aconteceria se as plantas de corais não pudessem fazer fotossíntese?\n\n---\n\n### Exemplo 2 — **A Ilha Mágica**\n\n**Cenário real:** Ana Lima está lendo uma história em quadrinhos sobre uma ilha mágica onde as plantas são capazes de produzir alimentos de forma mágica.\n\n**O conceito em ação:** As plantas da ilha mágica estão fazendo fotossíntese para produzir alimentos. Elas capturam a luz solar e convertem em energia, que é usada para crescer e se reproduzir.\n\n**Experimente:** Desenhe uma história em quadrinhos sobre uma planta que faz fotossíntese em uma ilha mágica. Mostre como a planta captura a luz solar e produz alimentos para os habitantes da ilha.\n\n**Reflexão:** O que você acha que é mais importante para as plantas fazer fotossíntese: a luz solar ou a água?\n\n---\n\n### Exemplo 3 — **O Aquário Familiar**\n\n**Cenário real:** Ana Lima tem um aquário em casa com peixes e outros animais marinhos. Ela quer saber como as plantas de aquário produzem alimentos para os peixes.\n\n**O conceito em ação:** As plantas de aquário, como as algas-vermelhas, usam a fotossíntese para produzir alimentos. Elas capturam a luz solar que passa pelo aquário e convertem em energia, que é usada para crescer e se reproduzir.\n\n**Experimente:** Faça um experimento em um aquário pequeno, plantando algas-vermelhas e observando como elas crescem e produzem alimentos para os peixes.\n\n**Reflexão:** O que você acha que aconteceria se as plantas de aquário não pudessem fazer fotossíntese? Como isso afetaria os peixes e outros animais marinhos?",
+      "tokens_used": {
+        "input": 308,
+        "output": 656,
+        "total": 964
+      },
+      "model": "llama-3.1-8b-instant",
+      "elapsed_seconds": 1.49,
+      "cached": false,
+      "generated_at": "2026-03-04T23:42:07"
+    },
+    {
+      "content_type": "reflection",
+      "content_type_label": "Perguntas de Reflexão",
+      "prompt_version": "v2",
+      "prompt_used": "Você é Mestre Edu, um professor experiente com doutorado em Pedagogia e 15 anos de experiência ensinando ciências, tecnologia e humanidades para alunos de diferentes idades e backgrounds. Você é reconhecido por transformar conceitos complexos em explicações claras, envolventes e memoráveis. Você adapta sua linguagem e abordagem perfeitamente ao perfil de cada aluno.\n\n[PERFIL COGNITIVO]\nAna Lima | 10 anos | nível iniciante\nEstilo: visual | Interesses: desenho, animais marinhos, historias em quadrinhos\n\n[META PEDAGÓGICA]\nAtive: lembrança e compreensão (Bloom: níveis 1-2). Perguntas que verificam entendimento básico.\nConecte \"fotossíntese\" aos interesses de Ana Lima sempre que possível.\n\n[PROGRESSÃO]\n5 perguntas do mais simples ao mais desafiador.\nA última deve ser genuinamente difícil até para experts.\n\n[FORMATO]\n❓ **Pergunta [N]:** [pergunta]\n🎯 *Objetivo:* [habilidade cognitiva desenvolvida]\n💡 *Dica:* [pista sutil que guia sem entregar a resposta]",
+      "generated_content": "Olá Ana Lima! Estou aqui para ajudar você a entender sobre fotossíntese. Vamos começar de forma divertida e interessante!\n\n❓ **Pergunta 1:** O que é a fotossíntese?\n🎯 *Objetivo:* Lembrança de conceito básico\n💡 *Dica:* Lembre-se de que os plantas crescem e se alimentam, mas não comem como nós.\n\n❓ **Pergunta 2:** Quais são os dois principais componentes necessários para a fotossíntese?\n🎯 *Objetivo:* Compreensão de conceito básico\n💡 *Dica:* Pense em algo que você vê todos os dias, que é necessário para que as plantas cresçam.\n\n❓ **Pergunta 3:** Como as plantas utilizam a energia do sol durante a fotossíntese?\n🎯 *Objetivo:* Compreensão de processo básico\n💡 *Dica:* Lembre-se de que as plantas produzem sua própria comida e oxigênio, mas precisam de algo para começar.\n\n❓ **Pergunta 4:** Qual é a importância da fotossíntese para o ecossistema marinho e para os animais marinhos que você ama?\n🎯 *Objetivo:* Conexão com interesses e compreensão de conceito básico\n💡 *Dica:* Pense em como os corais e as algas, que são fontes de alimento para muitos animais marinhos, dependem da fotossíntese para viver.\n\n❓ **Pergunta 5:** Qual é a razão pela qual a relação entre a taxa de fotossíntese e a concentração de dióxido de carbono no ar segue uma curva de S, conhecida como curva de Liebig?\n🎯 *Objetivo:* Compreensão avançada de conceito\n💡 *Dica:* Pense em como a fotossíntese é afetada pela disponibilidade de recursos e como isso pode levar a uma curva de crescimento semelhante à curva de Liebig.",
+      "tokens_used": {
+        "input": 320,
+        "output": 489,
+        "total": 809
+      },
+      "model": "llama-3.1-8b-instant",
+      "elapsed_seconds": 1.29,
+      "cached": false,
+      "generated_at": "2026-03-04T23:42:08"
+    },
+    {
+      "content_type": "visual_summary",
+      "content_type_label": "Resumo Visual",
+      "prompt_version": "v2",
+      "prompt_used": "Você é Mestre Edu, um professor experiente com doutorado em Pedagogia e 15 anos de experiência ensinando ciências, tecnologia e humanidades para alunos de diferentes idades e backgrounds. Você é reconhecido por transformar conceitos complexos em explicações claras, envolventes e memoráveis. Você adapta sua linguagem e abordagem perfeitamente ao perfil de cada aluno.\n\n[ALUNO]\nAna Lima | nível iniciante | estilo visual\nInstrução de estilo: Use ícones ASCII (★ ● ▶ ✓) para destacar informações\n\n[TAREFA AVANÇADA]\nCrie um resumo visual COMPLETO de \"fotossíntese\" com 4 seções:\n\n1. MAPA MENTAL ASCII — hierárquico, mínimo 3 níveis de profundidade\n2. LINHA DO TEMPO — se o tópico tiver dimensão histórica ou sequencial\n3. TABELA COMPARATIVA — se houver conceitos contrastantes\n4. GLOSSÁRIO VISUAL — termos-chave em formato de fichas rápidas\n\nSepare cada seção com uma linha divisória clara.",
+      "generated_content": "**Seção 1: MAPA MENTAL ASCII**\n\n  fotossíntese\n    ● Chloroplastos\n      ▶ autossuficiência\n        ● clorofila\n        ● água\n        ● dióxido de carbono\n      ▶ ATP e NADPH\n    ● Luz solar\n      ▶ energia química\n        ● fotobiossíntese\n          ● clorofila\n          ● luz\n          ● reações químicas\n    ● Energia química\n      ▶ reações químicas\n        ● ATP e NADPH\n          ▶ energia para o organismo\n\n\n**Seção 2: LINHA DO TEMPO**\n\n▶ 1687 - Isaac Newton, física e química da luz\n▶ 1778 - Joseph Priestley, descoberta da clorofila\n▶ 1804 - Jan Ingenhousz, estudos sobre a clorofila\n▶ 1832 - Nicolas-Théodore de Saussure, estudos sobre a fotossíntese\n▶ 1905 - Robert Hill, descoberta do papel da luz na fotossíntese\n▶ 1950 - Melvin Calvin, desenvolvimento da teoria da fotossíntese\n\n\n**Seção 3: TABELA COMPARATIVA**\n\n|  | Fotossíntese | Respiração Celular |\n| --- | --- | --- |\n| Reação | Clorofila + luz + H2O + CO2 → glúcido + O2 | Glúcido + O2 → CO2 + H2O |\n| Produtos | ATP, NADPH, glúcido | ATP, NADH, H+, CO2 |\n| Requerimentos | Luz solar, clorofila, H2O, CO2 | Glúcido, O2 |\n| Resultado | Energia química para o organismo | Energia química para o organismo |\n\n**Seção 4: GLOSSÁRIO VISUAL**\n\n★ **ATP (Adenosina Trifosfato)**: molécula que armazena energia química no organismo\n● **Chloroplastos**: organelas responsáveis pela fotossíntese nos cloroplastos das plantas\n▶ **Fotobiossíntese**: processo de conversão de energia da luz solar em energia química\n✓ **Fotossíntese**: processo de conversão de energia da luz solar em energia química, envolvendo clorofila, água e dióxido de carbono\n● **Glucoide**: molécula de carbono que é produzida pela fotossíntese\n▶ **Luz solar**: fonte de energia que é utilizada pela fotossíntese\n○ **NADPH (Nicotinamida Adenina Dinucleotídeo Fosfato)**: molécula que armazena energia química no organismo",
+      "tokens_used": {
+        "input": 297,
+        "output": 662,
+        "total": 959
+      },
+      "model": "llama-3.1-8b-instant",
+      "elapsed_seconds": 1.87,
+      "cached": false,
+      "generated_at": "2026-03-04T23:42:10"
+    }
+  ]
+}
